@@ -2,12 +2,13 @@ import { View, FlatList, StyleSheet, Text } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { obce } from '../data/obce';
 
-const DATA = obce.map(obec => ({id: obec.id.toString(), title: obec.nazov}));
+const DATA = obce.map(obec => ({id: obec.id.toString(), title: obec.nazov, okres: obec.okres}));
 
 
-const Item = ({ title }) => (
+const Item = ({ title, okres }) => (
   <View style={styles.item}>
     <Text style={styles.title}>{title}</Text>
+    <Text style={styles.okres}>{okres}</Text>
   </View>
 );
 
@@ -35,6 +36,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
+
+  },
+  okres: {
+    fontSize: 16,
+    fontStyle: 'italic',
+    fontcolor: '#555',
   },
 });
 
