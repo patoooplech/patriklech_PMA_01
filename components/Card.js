@@ -17,7 +17,7 @@ const Card = () => (
     <SafeAreaView style={styles.container}>
       <FlatList
         data={DATA}
-        renderItem={({item}) => <Item title={item.title} />}
+        renderItem={({item}) => <Item title={item.title} okres={item.okres} />}
         keyExtractor={item => item.id}
       />
     </SafeAreaView>
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   okres: {
     fontSize: 16,
     fontStyle: 'italic',
-    fontcolor: '#555',
+    color: '#555',
   },
 });
 
